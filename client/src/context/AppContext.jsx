@@ -4,7 +4,7 @@ import { useAuth, useUser } from "@clerk/clerk-react";
 import { useLocation, useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
 
-axios.defaults.baseURL = import.meta.env.VITE_BASE_URL
+axios.defaults.baseURL = import.meta.env.VITE_BASE_URL || "https://quickshow-git-main-yadnesh-patils-projects-9c74c803.vercel.app"
 
 export const AppContext = createContext()
 
@@ -14,7 +14,7 @@ export const AppProvider = ({ children })=>{
     const [shows, setShows] = useState([])
     const [favoriteMovies, setFavoriteMovies] = useState([])
 
-    const image_base_url = import.meta.env.VITE_TMDB_IMAGE_BASE_URL;
+    const image_base_url = import.meta.env.VITE_TMDB_IMAGE_BASE_URL || "https://image.tmdb.org/t/p/original";
 
     const {user} = useUser()
     const {getToken} = useAuth()
