@@ -1,0 +1,39 @@
+{
+  "name": "quickshow-fullstack",
+  "version": "1.0.0",
+  "description": "QuickShow FullStack Application - Cross-platform compatible",
+  "private": true,
+  "scripts": {
+    "install:all": "npm install --prefix client && npm install --prefix server",
+    "dev": "node dev.js",
+    "dev:concurrent": "concurrently \"npm run dev --prefix client\" \"npm run dev --prefix server\"",
+    "dev:win": "concurrently \"npm run dev:win --prefix client\" \"npm run dev:win --prefix server\"",
+    "build": "npm run build --prefix client && npm run build --prefix server",
+    "build:win": "npm run build:win --prefix client && npm run build --prefix server",
+    "start": "npm start --prefix server",
+    "start:win": "npm run start:win --prefix server",
+    "lint": "npm run lint --prefix client",
+    "clean": "rimraf client/node_modules server/node_modules client/dist server/dist",
+    "clean:win": "if exist client\\node_modules rmdir /s /q client\\node_modules && if exist server\\node_modules rmdir /s /q server\\node_modules && if exist client\\dist rmdir /s /q client\\dist && if exist server\\dist rmdir /s /q server\\dist"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "rimraf": "^5.0.5"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=8.0.0"
+  },
+  "keywords": [
+    "fullstack",
+    "react",
+    "express",
+    "mongodb",
+    "cross-platform",
+    "windows",
+    "mac",
+    "linux"
+  ],
+  "author": "",
+  "license": "ISC"
+}
